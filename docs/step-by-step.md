@@ -170,7 +170,7 @@ Set: 168 pixels at the top and 112 at the bottom are strips now.
 | Taps are not noticed | Near the top or bottom edge: that is one of the strips. Everywhere: choose **Light** on the same page. |
 | The drive doesn't show up on the computer | Leave the cable in and restart the Kindle as described above. The drive appears after about half a minute and stays until you eject it. |
 | The connection to the computer drops | Hush takes it up again by itself, mostly within five seconds. If it happens often, try another cable and a USB port directly on the computer. |
-| Hush doesn't start any more | Plug the Kindle in while it restarts. Then put the older version back: `tools\install.ps1 -Restore device-backup\hush-<date>`. |
+| Hush doesn't start any more | Plug the Kindle in while it restarts, so that its drive shows up. Then run `tools\install.ps1` once more. If it began after an update, put the older version back: `tools\install.ps1 -Restore device-backup\hush-<date>`. |
 
 Still stuck? Open an issue on this project's page. Say which Kindle and firmware you have and what you saw. The files `autosetup\autosetup.log` and `koreader\crash.log` from the Kindle's drive help. Look through them first: they can contain titles of your books.
 
@@ -193,6 +193,7 @@ Still stuck? Open an issue on this project's page. Say which Kindle and firmware
 **Only on a pretend Kindle on a PC:**
 
 - `prepare.ps1` as it is now. On 12 December I copied the files by hand, and Hush came later. Now it is all one step.
+- The very first start after that, with nothing else on the Kindle.
 - `install.ps1 -Everything`.
 - `fit-shield.ps1`, with made-up ghosts, and Hush with strips of other sizes.
 

@@ -1,5 +1,11 @@
--- Screenshots of every main screen for the README. Run prepare.lua and make_stats.py first.
--- EMU=~/koemu-demo tools/emulator/emu.sh tools/demo/shots.lua 300   ->  ~/koemu-demo/shots/*.png
+-- Screenshots of every main screen for the README. From the project's folder, about three minutes:
+--   tools/emulator/setup.sh ~/koemu-demo
+--   python tools/demo/make_library.py ~/koemu-demo/home/books kindle-root/fonts
+--   EMU=~/koemu-demo RESET=1 tools/emulator/emu.sh "$PWD/tools/demo/prepare.lua" 200
+--   python3 tools/demo/make_stats.py ~/koemu-demo/home/settings
+--   EMU=~/koemu-demo tools/emulator/emu.sh "$PWD/tools/demo/shots.lua" 300        (they are in ~/koemu-demo/shots)
+--   python tools/demo/frame.py one ~/koemu-demo/shots/home.png docs/images/home.png
+-- Start with a new folder each time: books that were opened before look different.
 local T = HUSHTEST
 local UIManager = require("ui/uimanager")
 local Event = require("ui/event")

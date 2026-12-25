@@ -137,7 +137,6 @@ return {
         ["calendar_show_histogram"] = true,
         ["calendar_start_day_of_week"] = 2,
         ["color"] = false,
-        ["convert_to_db"] = true,
         ["freeze_finished_books"] = false,
         ["is_enabled"] = true,
         ["max_sec"] = 120,

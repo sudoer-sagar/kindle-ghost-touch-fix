@@ -94,7 +94,7 @@ T.run{
       require("hushscreens").openBook(path, nil)
   end},
   {4, function() T.eq(name(), "hush_welcome_back", "opening after 6 h: card"); T.shot("recap-open"); top():close(); T.rd():handleEvent(Event:new("Home")) end},
-  {1.7, function() require("hushscreens").openBook(find("Uploaded Book.epub") or find("Uploaded"), nil) end},
+  {1.7, function() require("hushscreens").openBook(find("Harbour Light"), nil) end},
   {3, function() T.rd():handleEvent(Event:new("GotoPage", 3)) end},
   {1, function() T.rd().toc.toc = {}; sleepFor(5 * H) end}, -- as in a book without contents
   {1.7, function() T.eq(name(), "hush_welcome_back", "no contents: card"); T.audit("recap-notoc"); T.shot("recap-notoc"); top():close(); T.rd():handleEvent(Event:new("Home")) end},

@@ -1,12 +1,12 @@
 -- Gives the demo library some history: books in progress, one finished, bookmarks and a highlight.
--- Run with: EMU=~/koemu-demo RESET=1 tools/emulator/emu.sh tools/demo/prepare.lua 200
+-- How to run it: see shots.lua
 local T = HUSHTEST
 local UIManager = require("ui/uimanager")
 local DocSettings = require("docsettings")
 local function rd() return require("apps/reader/readerui").instance end
 local function book(name) for _, p in ipairs(T.books()) do if p:find(name, 1, true) then return p end end end
 local function open(name) require("hushscreens").openBook(book(name), nil) end
-local function close() if rd() then rd():onClose() end end
+local function close() if rd() then rd():handleEvent(require("ui/event"):new("Home")) end end
 local function at(pct) rd():handleEvent(require("ui/event"):new("GotoPercent", pct)) end
 local function finish(name)
     local ds = DocSettings:open(book(name))

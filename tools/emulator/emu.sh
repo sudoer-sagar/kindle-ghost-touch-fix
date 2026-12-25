@@ -9,6 +9,12 @@ EMU=${EMU:-$HOME/koemu}; HOMED=$EMU/home
 mkdir -p "$HOMED/patches" "$HOMED/plugins" "$HOMED/books" "$EMU/shots"
 # RESET=1 starts from the test settings in tests/settings.reader.lua (a fresh install).
 if [ "${RESET:-0}" = 1 ]; then sed "s#@BOOKS@#$HOMED/books#g" "$HERE/tests/settings.reader.lua" > "$HOMED/settings.reader.lua"; fi
+# RESET=new starts from nothing but the settings that go on a Kindle, as after tools/prepare.ps1.
+if [ "${RESET:-0}" = new ]; then
+    rm -rf "$HOMED"/{settings,cache,hush,history.lua,defaults.custom.lua,settings.reader.lua,settings.reader.lua.old} "$HOMED"/books/*.sdr
+    # (a computer has a colour screen, about which KOReader says something once; this Kindle has none)
+    sed "s#/mnt/us/documents#$HOMED/books#g; 0,/^return {/s//return {\n    [\"color_rendering\"] = false,/" "$PROJ/settings.reader.lua" > "$HOMED/settings.reader.lua"
+fi
 # HUSH_SET='["hush_touch"] = { top = 56, bottom = 56 },' adds a line to them.
 if [ -n "${HUSH_SET:-}" ]; then sed -i "0,/^return {/s//return {\n    $HUSH_SET/" "$HOMED/settings.reader.lua"; fi
 rm -f "$HOMED/patches/"[0-9]-hush-*.lua
@@ -17,6 +23,8 @@ rm -rf "$HOMED/plugins/hush.koplugin"; [ -d "$PROJ/plugins/hush.koplugin" ] && c
 cp "$HERE/tests/2-zz-hushtest.lua" "$HOMED/patches/"
 # The dictionaries (tools/dicts/fetch.sh), where they are there and the emulator has none of its own
 if [ -d "$PROJ/data/dict" ] && [ -z "$(ls -A "$HOMED/data/dict/" 2>/dev/null)" ]; then mkdir -p "$HOMED/data"; rm -rf "$HOMED/data/dict"; ln -sfn "$PROJ/data/dict" "$HOMED/data/dict"; fi
+# The reading fonts in the same way (KOReader on Linux looks for them in this place)
+if [ ! -e "$HOMED/xdg/fonts" ] && [ -d "$PROJ/../fonts" ]; then mkdir -p "$HOMED/xdg"; ln -sfn "$PROJ/../fonts" "$HOMED/xdg/fonts"; fi
 cd $EMU/root/lib/koreader
 export XDG_DATA_HOME=$HOMED/xdg EXT_FONT_DIR=$HOMED/fonts KO_HOME=$HOMED EMULATE_READER_W=1072 EMULATE_READER_H=1448 EMULATE_READER_DPI=300 SDL_VIDEODRIVER=${SDL_VIDEODRIVER:-offscreen}
 export HUSH_TEST="$1" HUSH_SHOTS=$EMU/shots HUSH_TESTS_DIR="$HERE/tests"

@@ -8,7 +8,7 @@ What the emulator can't show: speeds, the look of e-ink refreshes, the real touc
 
 ```sh
 tools/emulator/setup.sh                     # downloads KOReader 2026.07.1 for Linux into ~/koemu
-python tools/demo/make_library.py ~/koemu/home/books kindle-root/fonts   # 12 made-up demo books
+python tools/demo/make_library.py ~/koemu/home/books kindle-root/fonts   # 12 made-up demo books (needs: pip install pillow)
 ```
 
 ## Run the tests
@@ -22,6 +22,7 @@ Each test prints what it checks and ends in `RESULT PASS` or `RESULT FAIL`. Logs
 
 | Test | What it checks |
 | --- | --- |
+| `first` | The very first start, with nothing but the settings that go on a Kindle: no message in the way, the first book, reading is counted |
 | `pages-library`, `pages-more`, `pages-reader` | Every page and card: nothing leaves the screen, everything is big enough to tap. Takes a picture of each |
 | `taps` | Reading with real touches: tap zones, swipes, strips, the menu, text size |
 | `hold` | Press and hold on a word, dragging to mark a sentence, a resting thumb |
@@ -32,7 +33,7 @@ Each test prints what it checks and ends in `RESULT PASS` or `RESULT FAIL`. Logs
 | `cards`, `choices` | Tips, contrast, the Finished card, Welcome back; every kind of choice card |
 | `recap` | "Where you left off": when it comes, when it stays away, and that its lines are the ones before the page |
 | `who` | "Who is this?": counts, first and last place, never a later page (makes its own books with `who-books.py`) |
-| `simpleword`, `words` | The simple answer for a held word (needs the dictionaries, `tools/dicts/fetch.sh`); My words |
+| `simpleword`, `words` | The simple answer for a held word; My words |
 | `wordcard` | The answers themselves, 69 words on real pages: contractions ("wouldn't"), old forms, plurals, accents, names in the middle of a sentence (about a minute and a half) |
 | `mark`, `mark2` | The highlight card: every button, notes, changing the length, words over two pages |
 | `handsfree` | Pages that turn by themselves: pace, pause, every way they stop |

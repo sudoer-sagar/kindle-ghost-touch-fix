@@ -10,4 +10,4 @@ TAR="$EMU/koreader-linux-x86_64-$VER.tar.xz"
 tar -xJf "$TAR" -C "$EMU/root"
 # The headless run needs SDL2 (offscreen video driver) and a few common libraries.
 command -v apt-get >/dev/null && echo "If KOReader fails to start: sudo apt-get install libsdl2-2.0-0 curl"
-echo "Emulator ready in $EMU. Put some EPUBs in $EMU/home/books, then: tools/emulator/emu.sh tools/emulator/tests/v2.lua 120"
+echo "Emulator ready in $EMU. Books for it: python tools/demo/make_library.py $EMU/home/books kindle-root/fonts. Then: bash tools/emulator/run-all.sh pages-reader"

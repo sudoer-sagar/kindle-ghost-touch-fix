@@ -6,9 +6,9 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
 place() { # an emulator folder of its own: $E, and Hush's folder in it: $H
     E=$HOME/koemu-run/code-$1; H=$E/home/hush
-    if [ ! -d "$E/home/books" ]; then mkdir -p "$E/home" "$E/shots"; ln -sfn "$HOME/koemu/root" "$E/root"; cp -r "${FROM:-$HOME/koemu-demo}/home/." "$E/home/"; fi
+    if [ ! -d "$E/home/books" ]; then mkdir -p "$E/home" "$E/shots"; ln -sfn "$HOME/koemu/root" "$E/root"; cp -r "${FROM:-$HOME/koemu}/home/." "$E/home/"; fi
     # (bookmarks and places of an earlier run are in the books' folders)
-    rm -rf "$E/home/books"; cp -r "${FROM:-$HOME/koemu-demo}/home/books" "$E/home/"
+    rm -rf "$E/home/books"; cp -r "${FROM:-$HOME/koemu}/home/books" "$E/home/"
     mkdir -p "$H"; rm -f "$H"/code.* "$H/no-code"
 }
 run() { # what it is, expected, make a file?

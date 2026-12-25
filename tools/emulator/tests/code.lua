@@ -5,10 +5,15 @@ local Event = require("ui/event")
 local want = os.getenv("CODE_WANT")
 local api = package.loaded["hush_code"]
 local function size() return lfs.attributes(api.file, "size") end
+local function home() -- (a new folder's very first start: KOReader says for three seconds that it has made its list of books)
+    local w = T.top()
+    if w and w.name ~= "hush_home" and w.text and w.timeout then require("ui/uimanager"):close(w) end
+    return T.name()
+end
 if want == "none" then -- nothing there, or not to be used: KOReader starts from its own files
     T.run{
       { 1, function()
-          T.eq(T.name(), "hush_home", "Home"); T.check(not api.used and api.taken == 0, "started from KOReader's own files")
+          T.eq(home(), "hush_home", "Home"); T.check(not api.used and api.taken == 0, "started from KOReader's own files")
           T.check(not size() and not lfs.attributes(api.try, "mode"), "no old program file is left")
           if os.getenv("CODE_BUILD") == "" then return T.quit() end
           if os.getenv("CODE_BUILD") == "1" then require("hushcode").build(function(s) T.made = s end) end
@@ -21,14 +26,14 @@ if want == "none" then -- nothing there, or not to be used: KOReader starts from
     }
 elseif want == "given-up" then
     T.run{
-      { 1, function() T.eq(T.name(), "hush_home", "Home"); T.check(not api.used and api.taken == 0, "started from KOReader's own files"); T.check(api.stopped(), "given up")
+      { 1, function() T.eq(home(), "hush_home", "Home"); T.check(not api.used and api.taken == 0, "started from KOReader's own files"); T.check(api.stopped(), "given up")
           T.size = size(); require("hushcode").build(function() T.made = true end) end },
       { 6, function() T.check(not T.made and size() == T.size, "no new file is made", size()) end },
     }
 else
     T.run{
       { 1, function()
-          T.eq(T.name(), "hush_home", "Home"); T.check(api.used and #api.used > 200, "started from the program file", api.used and #api.used)
+          T.eq(home(), "hush_home", "Home"); T.check(api.used and #api.used > 200, "started from the program file", api.used and #api.used)
           T.check(api.taken > (want == "used" and 200 or 150), "most of the program came from it", api.taken); T.check(lfs.attributes(api.try, "mode"), "on trial")
           require("hushscreens").openBook(T.book(1), nil) end },
       { 5, function() T.rd().rolling:onGotoPage(20); T.tap(900, 760) end },
