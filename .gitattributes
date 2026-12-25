@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.csv text eol=lf
+kindle-root/koreader/data/dict/** -text

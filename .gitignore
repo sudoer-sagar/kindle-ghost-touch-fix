@@ -1,0 +1,21 @@
+# Personal: logs, settings and backups pulled from my own Kindle
+device-logs/
+device-backup/
+research/ghost-touches/crash-*.log
+
+# Third-party files that tools/prepare.ps1 downloads from their official pages
+/downloads/
+kindle-root/autosetup/koreader.kpkg
+kindle-root/documents/*.azw3
+kindle-root/documents/*.epub
+kindle-root/documents/*.mobi
+
+# Local scratch
+/cache/
+__pycache__/
+*.pyc
+.venv/
+/release/
+
+# Private lab data
+lab/
